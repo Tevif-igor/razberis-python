@@ -2878,6 +2878,7 @@ window.__SKILL_SITE__ = JSON.parse(document.getElementById("site-data").textCont
     confirmed: store("rsp-confirmed") || "",
   };
   var lastPath = "";
+  var BRIDGE_BASE = "http://127.0.0.1:8781";
 
   var QUIZ_DATA = window.__QUIZ_DATA__ || { topics: [], generators: {} };
   var QUIZ_TOPICS = QUIZ_DATA.topics || [];
@@ -4676,11 +4677,8 @@ window.__SKILL_SITE__ = JSON.parse(document.getElementById("site-data").textCont
       if (rest.length) addTopicLink(box, "", "", rest.join(", "));
     }
 
-    var localPage =
-      location.protocol === "file:" ||
-      location.hostname === "127.0.0.1" ||
-      location.hostname === "localhost";
-    var API_BASE = localPage ? "http://127.0.0.1:8781" : "";
+    // Мост живёт на компьютере ученика: к нему обращаются и локальная, и глобальная страница.
+    var API_BASE = BRIDGE_BASE;
 
     function send(prompt, userText) {
       var prevAnswer = state.answer || "";
@@ -4762,8 +4760,7 @@ window.__SKILL_SITE__ = JSON.parse(document.getElementById("site-data").textCont
           if (replyBtn) replyBtn.disabled = false;
           box.innerHTML =
             '<p class="err">Локальный мост не отвечает.</p>' +
-            '<p class="small muted">Запустите <code>multitool-node mentor-bridge.cjs</code> в папке сайта и откройте адрес, который он напечатает. ' +
-            "Через него кнопка «Спросить здесь» получает ответ модели.</p>";
+            '<p class="small muted">Запустите <code>multitool-node mentor-bridge.cjs</code> в папке сайта — через него кнопка «Спросить здесь» получает ответ модели. Он работает на этом компьютере; с телефона или с другого устройства кнопка недоступна — там нажмите «Скопировать запрос».</p>';
         });
     }
 
@@ -5486,7 +5483,7 @@ window.__SKILL_SITE__ = JSON.parse(document.getElementById("site-data").textCont
   }
 
   function aiGenerateTask(level, want) {
-    var base = (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") ? "http://127.0.0.1:8781" : "";
+    var base = BRIDGE_BASE;
     return fetch(base + "/api/mentor", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
