@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Разберись сам: Python</title>
 <meta name="description" content="Разберись сам: Python — наставник по Python: проверка кода, разбор ошибок, учебник и задания.">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2325d0a5'/%3E%3Cstop offset='1' stop-color='%230b6b53'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='11' fill='url(%23g)'/%3E%3Cpath d='M14 12 22 20 14 28' fill='none' stroke='%2306231b' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='27.5' cy='20' r='2.8' fill='%23f5c451'/%3E%3C/svg%3E">
 <style>
@@ -201,7 +201,7 @@ a:hover { color: #075240; }
 /* ---------- Основная область ---------- */
 
 .main { min-width: 0; padding: 34px clamp(18px, 4vw, 54px) 72px; }
-.main-inner { max-width: 900px; margin: 0 auto; }
+.main-inner { max-width: 1260px; margin: 0 auto; }
 .main-wide { max-width: 1180px; margin: 0 auto; }
 
 h1, h2, h3 { line-height: 1.22; letter-spacing: -.015em; margin: 0 0 .5em; font-weight: 680; }
@@ -947,10 +947,8 @@ mark { background: #ffe9a8; color: inherit; padding: 0 2px; border-radius: 3px; 
     position: static; height: auto; padding: 12px 16px 14px;
     flex-direction: column; align-items: stretch; gap: 10px;
   }
-  .nav { display: flex; flex-direction: row; overflow-x: auto; gap: 6px; width: 100%;
-    scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav a { white-space: nowrap; padding: 10px 14px; font-size: 14px; border-radius: 999px; background: rgba(255,255,255,.06); }
+  .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+  .nav a { white-space: normal; text-align: center; line-height: 1.2; padding: 8px 10px; font-size: 13.5px; border-radius: 14px; background: rgba(255,255,255,.06); }
   .nav a .n { display: none; }
   .rail-note { display: none; }
   .brand-mark { width: 32px; height: 32px; flex-basis: 32px; }
@@ -978,7 +976,7 @@ mark { background: #ffe9a8; color: inherit; padding: 0 2px; border-radius: 3px; 
   .gutter div { padding-right: 8px; }
   .code-area { font-size: 16px; line-height: 1.45; }
   .line-gutter { min-width: 28px; padding: 10px 6px 10px 6px; font-size: 16px; line-height: 1.5; }
-  .hero-grid { grid-template-columns: minmax(0, 1fr) 330px; gap: 24px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 14px; }
   .lesson-layout { grid-template-columns: minmax(0, 1fr); }
@@ -1192,13 +1190,15 @@ body {
   transform: rotate(14deg);
 }
 .deco .d-diamond {
-  right: 8%; top: 44%;
-  width: 88px; height: 88px;
-  border-radius: 14px;
-  background: linear-gradient(140deg, rgba(184, 121, 26, .16), rgba(184, 121, 26, .04));
+  right: 5%; top: 30%;
+  width: 110px; height: 110px;
+  border-radius: 16px;
+  background: linear-gradient(140deg, rgba(184, 121, 26, .22), rgba(184, 121, 26, .06));
   transform: rotate(45deg);
   animation: deco-float 12s ease-in-out infinite;
 }
+.deco .d-ring.small { top: 44%; right: 2%; width: 190px; height: 190px; border: 2px solid rgba(29, 95, 168, .16); }
+.deco .d-dots.left { left: 330px; right: auto; top: 34%; bottom: auto; opacity: .32; }
 .deco .d-dots {
   right: 46px; bottom: 10%;
   width: 150px; height: 150px;
@@ -1410,12 +1410,14 @@ body::after {
 .deco::before {
   left: -160px; top: 16%;
   width: 440px; height: 440px;
-  background: radial-gradient(circle, rgba(91, 75, 180, .55), transparent 68%);
+  background: radial-gradient(circle, rgba(91, 75, 180, .78), transparent 68%);
+  opacity: .85;
 }
 .deco::after {
   right: -180px; bottom: 4%;
   width: 520px; height: 520px;
-  background: radial-gradient(circle, rgba(29, 95, 168, .5), transparent 68%);
+  background: radial-gradient(circle, rgba(29, 95, 168, .72), transparent 68%);
+  opacity: .85;
   animation-delay: -14s;
 }
 @keyframes blob-drift {
@@ -1645,6 +1647,102 @@ body.ask-running { overflow: hidden; }
   font-size: 13.5px;
 }
 
+/* Короткие плитки на главной и свёрнутая инструкция */
+.tile-short { padding: 15px; align-items: center; }
+.tile-short .tile-num { width: 52px; height: 52px; font-size: 15px; border-radius: 10px; }
+.tiles { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.tile-short h3 { font-size: 18px; }
+.tile-short p { font-size: 14.5px; }
+
+/* Главная: панель с полем кода шире и заметнее */
+.hero-try textarea { min-height: 200px; }
+.hero-try .toolbar .btn { min-height: 48px; padding: 12px 22px; font-size: 16px; }
+.hero-try .toolbar .btn-ghost { padding: 12px 18px; }
+
+/* Крупнее кнопки в основных панелях */
+.panel .toolbar .btn { min-height: 46px; }
+.hero .lede { max-width: 70ch; }
+.tile-short h3 { font-size: 16px; margin: 0 0 2px; }
+.tile-short p { font-size: 13.5px; }
+
+.howto { margin: 28px 0 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 0 16px; }
+.howto > summary { cursor: pointer; font-weight: 650; font-size: 16px; padding: 14px 0; list-style: none; }
+.howto > summary::-webkit-details-marker { display: none; }
+.howto > summary::before { content: "▸ "; color: var(--accent); }
+.howto[open] > summary::before { content: "▾ "; }
+.howto .steps { margin: 0 0 14px; }
+
+/* Плитки в один ряд на широком экране: заполняют всю строку */
+@media (min-width: 1101px) {
+  .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 1100px) {
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+}
+.tile-short { min-height: 86px; }
+
+/* Узор по всему фону, чтобы не оставалось пустых полей */
+.deco {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Ccircle cx='46' cy='46' r='20' fill='none' stroke='%230b6b53' stroke-opacity='0.10' stroke-width='2'/%3E%3Crect x='170' y='34' width='38' height='38' rx='9' fill='none' stroke='%231d5fa8' stroke-opacity='0.10' stroke-width='2' transform='rotate(15 189 53)'/%3E%3Cpath d='M70 226 L98 182 L126 226 Z' fill='none' stroke='%23b8791a' stroke-opacity='0.10' stroke-width='2'/%3E%3Ccircle cx='214' cy='196' r='4' fill='%2316a37e' fill-opacity='0.18'/%3E%3Ccircle cx='236' cy='218' r='4' fill='%2316a37e' fill-opacity='0.18'/%3E%3Ccircle cx='214' cy='240' r='4' fill='%2316a37e' fill-opacity='0.18'/%3E%3Ccircle cx='236' cy='240' r='4' fill='%2316a37e' fill-opacity='0.18'/%3E%3Cpath d='M0 140 H280' stroke='%2310201a' stroke-opacity='0.045' stroke-dasharray='4 12'/%3E%3C/svg%3E");
+  background-size: 280px 280px;
+  background-repeat: repeat;
+}
+
+/* ---------- Телефоны: компактная вёрстка ---------- */
+@media (max-width: 700px) {
+  .rail { position: static; padding: 10px 12px 12px; gap: 8px; }
+  .rail .brand { gap: 8px; }
+  .brand-mark { width: 28px; height: 28px; flex-basis: 28px; border-radius: 7px; }
+  .brand-name { font-size: 14px; }
+  .brand-sub { font-size: 11px; }
+  .nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .nav a { display: flex; align-items: center; justify-content: center; text-align: center; white-space: normal; padding: 7px 6px; font-size: 12.5px; line-height: 1.2; border-radius: 12px; min-height: 38px; }
+  .rail-note { display: none; }
+  .topline { display: none; }
+  .main { padding: 14px 12px 40px; }
+  .hero .eyebrow { display: none; }
+  h1 { font-size: 23px !important; margin: 4px 0 8px; }
+  .lede { font-size: 15px; margin-bottom: 14px; max-width: 100%; }
+  .panel { padding: 12px; border-radius: 12px; }
+  .panel .toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+  .panel .toolbar .btn { flex: 1 1 auto; min-height: 40px; padding: 8px 12px; font-size: 14px; }
+  .hero-try textarea { min-height: 120px; }
+  .hero-try .toolbar .btn { min-height: 42px; padding: 9px 14px; font-size: 14.5px; }
+  .hero-try p { display: none; }
+  .profile-mini { margin-top: 12px; padding: 10px 12px; font-size: 14px; }
+  .home-solved { margin-top: 12px; padding: 12px; }
+  .tiles { grid-template-columns: 1fr; gap: 8px; margin-top: 16px; }
+  .tile-short { min-height: 56px; padding: 10px 12px; gap: 10px; grid-template-columns: 34px minmax(0, 1fr); }
+  .tile-short .tile-num { width: 34px; height: 34px; font-size: 13px; border-radius: 8px; }
+  .tile-short h3 { font-size: 15px; margin: 0; }
+  .tile-short p { font-size: 12.5px; margin: 0; }
+  .howto { margin-top: 14px; }
+  .howto > summary { padding: 10px 0; font-size: 14px; }
+  .howto .steps { font-size: 14px; }
+  .field label, .field h3 { font-size: 14px; }
+  textarea { min-height: 96px; }
+  .editor { height: 240px; }
+  .toolbar { gap: 8px; }
+  .toolbar .btn { min-height: 40px; padding: 8px 12px; font-size: 14px; }
+  .console { min-height: 80px; max-height: 240px; }
+  .profile-strip { padding: 8px 12px; font-size: 13px; }
+  .gate-card { padding: 14px 12px; }
+  .quiz-opt { min-height: 40px; padding: 10px 10px; }
+  .quiz-q { font-size: 16px; }
+  .lesson-body { font-size: 15px; }
+  .lesson-body pre { font-size: 12.5px; }
+  .welcome-list .t { font-size: 15px; }
+  .welcome-list .d { font-size: 12.5px; }
+  .welcome-card h2 { font-size: 22px !important; }
+}
+.howto .steps li span { display: none; }
+
 </style>
 </head>
 <body>
@@ -1657,6 +1755,8 @@ body.ask-running { overflow: hidden; }
   <span class="d-diamond"></span>
   <span class="d-dots"></span>
   <span class="d-arc"></span>
+  <span class="d-ring small"></span>
+  <span class="d-dots left"></span>
 </div>
 <div class="app">
   <aside class="rail">
@@ -1682,7 +1782,7 @@ body.ask-running { overflow: hidden; }
       <a href="#/check" data-route="check">Проверка кода</a>
       <a href="#/quiz" data-route="quiz">Задания и тесты</a>
     </nav>
-    <p class="rail-note">Разберись сам: Python</p>
+    <p class="rail-note">Наставник по Python · 7–9 класс</p>
   </aside>
   <main class="main">
     <div class="topline"><div class="streak streak-top" id="streak-top" hidden></div></div>
@@ -3712,7 +3812,7 @@ window.__SKILL_SITE__ = JSON.parse(document.getElementById("site-data").textCont
   function viewHome() {
     return (
       '<div class="hero">' +
-      '<p class="eyebrow">Разберись сам: Python · учебник</p>' +
+      '<p class="eyebrow">Разберись сам: Python · наставник</p>' +
       '<div class="hero-grid">' +
       "<div>" +
       '<h1>Разберись сам: <span class="accent">Python</span></h1>' +
@@ -3720,30 +3820,41 @@ window.__SKILL_SITE__ = JSON.parse(document.getElementById("site-data").textCont
       "но не выдаёт готовый ответ на первом же шаге.</p>" +
       "</div>" +
       "</div>" +
+      '<div class="panel hero-try">' +
+      '<div class="panel-head"><label for="home-code" style="margin:0">Вставь свою программу</label>' +
+      '<span class="status">Python 3 · запуск в браузере</span></div>' +
+      '<textarea id="home-code" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" ' +
+      'class="code-area" aria-label="Код программы на Python" placeholder="Например: print(&quot;Привет!&quot;)"></textarea>' +
+      '<div class="toolbar"><button class="btn" id="home-check" type="button">Проверить код</button>' +
+      '<button class="btn btn-ghost btn-small" id="home-to-mentor" type="button">Разобрать с наставником →</button></div>' +
+      '<p class="small muted" style="margin:10px 0 0">Программа запустится прямо в браузере — без установки Python. ' +
+      "Возраст спросим позже, когда понадобится наставник.</p>" +
+      "</div>" +
       homeProfileCard() +
       solvedHomeBlock() +
 
       '<div class="tiles">' +
-      '<a class="tile" href="#/lessons"><span class="tile-num">01</span><div><h3>Учебник</h3>' +
-      "<p>Кратко по каждой теме: главные конструкции, пример с выводом, частая ошибка. Есть поиск по тексту.</p></div></a>" +
-      '<a class="tile" href="#/mentor"><span class="tile-num">02</span><div><h3>Проверка кода с условием</h3>' +
-      "<p>Наставник проверит код вместе с условием задачи: что не так, почему и как исправить. Ответ приходит от GigaChat прямо на сайте.</p></div></a>" +
-      '<a class="tile" href="#/topic"><span class="tile-num">03</span><div><h3>Непонятная тема</h3>' +
-      "<p>Напиши, что не понял, — наставник объяснит по шагам и подскажет урок или конспект в учебнике.</p></div></a>" +
-      '<a class="tile" href="#/check"><span class="tile-num">04</span><div><h3>Проверка кода</h3>' +
-      "<p>Вставь программу — она запустится прямо в браузере. Под полем появятся вывод и строка с ошибкой.</p></div></a>" +
-      '<a class="tile" href="#/quiz"><span class="tile-num">05</span><div><h3>Задания и тесты</h3>' +
-      "<p>Короткие вопросы по урокам: выбери команду по условию, узнай правильное написание, предскажи результат.</p></div></a>" +
+      '<a class="tile tile-short" href="#/lessons"><span class="tile-num">01</span><div><h3>Учебник</h3>' +
+      "<p>Темы, примеры, ошибки.</p></div></a>" +
+      '<a class="tile tile-short" href="#/mentor"><span class="tile-num">02</span><div><h3>Код и условие</h3>' +
+      "<p>Разбор с наставником.</p></div></a>" +
+      '<a class="tile tile-short" href="#/topic"><span class="tile-num">03</span><div><h3>Непонятная тема</h3>' +
+      "<p>Объяснение по шагам.</p></div></a>" +
+      '<a class="tile tile-short" href="#/check"><span class="tile-num">04</span><div><h3>Проверка кода</h3>' +
+      "<p>Запуск в браузере.</p></div></a>" +
+      '<a class="tile tile-short" href="#/quiz"><span class="tile-num">05</span><div><h3>Задания и тесты</h3>' +
+      "<p>Короткие вопросы.</p></div></a>" +
       "</div>" +
 
-      '<h2>Как этим пользоваться</h2>' +
+      '<details class="howto">' +
+      "<summary>Как этим пользоваться</summary>" +
       '<ol class="steps">' +
-      "<li><strong>Реши задачу сам</strong><span>Напиши код в своей среде и запусти. Сайт не заменяет запуск программы.</span></li>" +
-      "<li><strong>Проверь код здесь</strong><span>Вставь программу на вкладке «Проверка кода»: под полем появится её вывод и строка с ошибкой, если она есть.</span></li>" +
-      "<li><strong>Попробуй сам найти причину</strong><span>В сообщении указана строка — найди её в коде. Совет под строкой подскажет, что исправить.</span></li>" +
-      "<li><strong>Спроси наставника</strong><span>Если застрял — вкладка «Проверка кода с условием» собирает сообщение с твоим кодом и условием.</span></li>" +
-      "<li><strong>Проверь себя</strong><span>Задания и тесты: команда по условию, правильное написание, результат программы — с разбором каждого ответа.</span></li>" +
-      "</ol>"
+      "<li><strong>Реши задачу сам</strong><span>Напиши код и запусти его в своей среде.</span></li>" +
+      "<li><strong>Проверь здесь</strong><span>Вставь программу — под полем появится вывод и ошибка.</span></li>" +
+      "<li><strong>Найди причину</strong><span>В сообщении указана строка — посмотри, что в ней не так.</span></li>" +
+      "<li><strong>Спроси наставника</strong><span>Если застрял — разбери код с условием.</span></li>" +
+      "<li><strong>Проверь себя</strong><span>Ответь на вопросы по уроку.</span></li>" +
+      "</ol></details>"
     );
   }
 
@@ -3753,10 +3864,26 @@ window.__SKILL_SITE__ = JSON.parse(document.getElementById("site-data").textCont
       state.profileEdit = true;
       location.hash = "#/profile";
     });
+    var ta = document.getElementById("home-code");
+    var btn = document.getElementById("home-check");
+    if (!ta || !btn) return;
+    ta.value = store("rsp-code") || "";
+    function go() {
+      state.code = ta.value;
+      store("rsp-code", state.code);
+      location.hash = "#/check";
+    }
+    btn.addEventListener("click", go);
+    ta.addEventListener("input", function () { store("rsp-code", ta.value); });
+    var toMentor = document.getElementById("home-to-mentor");
+    if (toMentor) toMentor.addEventListener("click", function () {
+      state.code = ta.value;
+      store("rsp-code", state.code);
+      location.hash = "#/mentor";
+    });
   }
 
   function viewCheck() {
-    if (!hasProfile() || state.profileEdit) return viewProfileStep();
     return (
       '<p class="eyebrow">Шаг 2 · проверка кода</p>' +
       "<h1>Проверка кода</h1>" +
@@ -4718,9 +4845,12 @@ window.__SKILL_SITE__ = JSON.parse(document.getElementById("site-data").textCont
           askBtn.disabled = false;
           if (replyBtn) replyBtn.disabled = false;
           if (!res.ok || res.data.error) {
+            var isLocal = location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
             box.innerHTML =
               '<p class="err">' + esc(res.data.error || "HTTP " + res.status) + "</p>" +
-              '<p class="small muted">Модель и ключ задаются в mentor.config.json рядом с сайтом.</p>';
+              '<p class="small muted">' + (isLocal
+                ? "Модель и ключ задаются в mentor.config.json рядом с сайтом."
+                : "Попробуйте ещё раз чуть позже или нажмите «Скопировать запрос» и вставьте его в MultiTool.") + "</p>";
             return;
           }
           var isNo = pendingNo || /^\s*(нет|неа|не\s+(проходил|проходила|знаю|изучал|изучала))/i.test(state.askText || "");
@@ -6570,10 +6700,12 @@ window.__SKILL_SITE__ = JSON.parse(document.getElementById("site-data").textCont
     var box = document.getElementById("welcome");
     if (!box) return;
     if (!hasProfile()) { box.style.display = "none"; return; }
+    if (store("rsp-welcomed")) { box.style.display = "none"; box.parentNode && box.parentNode.removeChild(box); return; }
     var app = document.querySelector(".app");
     if (app) app.inert = true;
     document.documentElement.style.overflow = "hidden";
     function close() {
+      store("rsp-welcomed", "1");
       if (app) app.inert = false;
       document.documentElement.style.overflow = "";
       if (box.parentNode) box.parentNode.removeChild(box);
@@ -6592,9 +6724,6 @@ window.__SKILL_SITE__ = JSON.parse(document.getElementById("site-data").textCont
     box.focus({ preventScroll: true });
   })();
 
-  if (!hasProfile() && (!location.hash || location.hash === "#/" || location.hash === "#")) {
-    location.hash = "#/profile";
-  }
   loadSolved();
   updateStreak();
   route();
